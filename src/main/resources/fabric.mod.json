@@ -1,0 +1,40 @@
+{
+	"schemaVersion": 1,
+	"id": "galamobs-fabric",
+	"version": "${version}",
+	"name": "GalaMobs Fabric",
+	"description": "mob tracker lol",
+	"authors": [
+		"TC6IDM"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "MIT",
+	"icon": "assets/galamobs-fabric/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.tissi.galamobsfabric.GalaMobsFabric"
+		],
+		"fabric-datagen": [
+			"net.tissi.galamobsfabric.GalaMobsFabricDataGenerator"
+		],
+      "client": [
+        "net.tissi.galamobsfabric.GalaMobsClient"
+      ]
+	},
+	"mixins": [
+		"galamobs-fabric.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.17.2",
+		"minecraft": "~1.21.5",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"another-mod": "*"
+	}
+}
