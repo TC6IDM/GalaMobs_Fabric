@@ -13,10 +13,12 @@ public class GalaMobsClient implements ClientModInitializer {
     public static KeyBinding toggleHideonleafESPKey;
     public static KeyBinding toggleJawbusESPKey;
     public static KeyBinding toggleBoxKey;
+    public static KeyBinding toggleInvisibugESPKey;
     static boolean shellwiseEspEnabled = false;
     static boolean hideonleafEspEnabled = false;
     static boolean jawbusEspEnabled = false;
     static boolean boxesEnabled = true;
+    static boolean invisibugEspEnabled = false;
 
     @Override
     public void onInitializeClient() {
@@ -88,6 +90,24 @@ public class GalaMobsClient implements ClientModInitializer {
                 client.player.sendMessage(Text.literal("§7[GalaMobs] §fBox toggle: " + (boxesEnabled ? "§aEnabled" : "§cDisabled")), false);
             }
         });
+
+        toggleInvisibugESPKey = new KeyBinding(
+                "key.galamobs.toggle_invisibug_esp",                  // translation key for the keybind description
+                InputUtil.Type.KEYSYM,                               // type of input (keyboard keys)
+                GLFW.GLFW_KEY_F10,                                    // keycode value for F6
+                "category.galamobs"                                           // category for grouping keybinds in controls menu
+        );
+
+        KeyBindingHelper.registerKeyBinding(toggleInvisibugESPKey);
+        // Hook into the client tick to listen for key presses
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (toggleInvisibugESPKey.wasPressed() && client.player != null) {
+                invisibugEspEnabled = !invisibugEspEnabled;
+                System.out.println("Invisibug ESP toggled: " + (invisibugEspEnabled ? "ON" : "OFF"));
+                client.player.sendMessage(Text.literal("§7[GalaMobs] §1Invisibug §fESP toggle: " + (invisibugEspEnabled ? "§aEnabled" : "§cDisabled")), false);
+            }
+        });
+
         ClientTickHandler.register();
     }
 }
